@@ -12,7 +12,7 @@ tags: "Desktop"
 
 ### Hardware installed
 **Motherboard:** Dell Inc. 0KYJ8C \
-**CPU:** Intel i5-8500T \
+**CPU:** Intel i7-8700T \
 **RAM:** 32 GB SODIMM, 2666 MT/S (16GB 3200 MT/S, 16GB 2666 MT/S) \
 **Graphics:** CoffeeLake-S GT2 [UHD Graphics 630] \
 **Storage:** Kingston NV3 500GB M.2 2280 NVMe SSD PCIe Gen 4, 256 GB BTO SATA SSD \
@@ -59,6 +59,121 @@ Generated with `lstopo`
 
 
 ## sbc-bench
+
+
+
+<details>
+<summary>i7-8700T results</summary>
+
+```
+# Dell Inc. OptiPlex 7060  / i7-8700T @ 2.40GHz
+
+Tested with sbc-bench v0.9.72 on Mon, 30 Nov 2026 17:04:40 -0600.
+
+### General information:
+
+    Information courtesy of cpufetch:
+    
+    Name:                Intel Core i7-8700T
+    Microarchitecture:   Coffee Lake
+    Technology:          14nm
+    Max Frequency:       4.000 GHz
+    Cores:               6 cores (12 threads)
+    AVX:                 AVX,AVX2
+    FMA:                 FMA3
+    L1i Size:            32KB (192KB Total)
+    L1d Size:            32KB (192KB Total)
+    L2 Size:             256KB (1.5MB Total)
+    L3 Size:             12MB
+    
+    i7-8700T @ 2.40GHz, Kernel: x86_64, Userland: amd64
+    
+    CPU sysfs topology (clusters, cpufreq members, clockspeeds)
+                     cpufreq   min    max
+     CPU    cluster  policy   speed  speed   core type
+      0        0        0      800    4000   Coffee Lake
+      1        0        1      800    4000   Coffee Lake
+      2        0        2      800    4000   Coffee Lake
+      3        0        3      800    4000   Coffee Lake
+      4        0        4      800    4000   Coffee Lake
+      5        0        5      800    4000   Coffee Lake
+      6        0        6      800    4000   Coffee Lake
+      7        0        7      800    4000   Coffee Lake
+      8        0        8      800    4000   Coffee Lake
+      9        0        9      800    4000   Coffee Lake
+     10        0       10      800    4000   Coffee Lake
+     11        0       11      800    4000   Coffee Lake
+
+31373 KB available RAM
+
+### Policies (performance vs. idle consumption):
+
+Status of performance related policies found below /sys:
+
+    /sys/module/pcie_aspm/parameters/policy: [default] performance powersave powersupersave
+
+### Clockspeeds (idle vs. heated up):
+
+Before at 43.0Â°C:
+
+    cpu0: OPP: 4000, Measured: 3981 
+
+After at 66.0Â°C:
+
+    cpu0: OPP: 4000, Measured: 3981 
+
+### Performance baseline
+
+  * memcpy: 15570.4 MB/s, memchr: 24455.6 MB/s, memset: 36968.6 MB/s
+  * 16M latency: 43.03 38.27 44.59 36.91 46.92 49.88 52.03 48.47 
+  * 128M latency: 76.41 74.26 77.44 77.31 76.29 73.89 78.46 78.02 
+  * 7-zip MIPS (3 consecutive runs): 27982, 27982, 27894 (27950 avg), single-threaded: 4284
+  * `aes-256-cbc     758119.06k  1054506.79k  1046704.73k  1081535.83k  1087545.34k  1089317.55k`
+  * `aes-256-cbc     777702.25k  1016875.69k  1065250.30k  1075246.42k  1090748.42k  1085980.67k`
+
+### PCIe and storage devices:
+
+  * Intel CoffeeLake-S GT2 [UHD Graphics 630] (Onboard - Video): driver in use: i915
+  * Intel 300/C240 Series Chipset Family USB 3.1 xHCI (Onboard - Other): driver in use: xhci_hcd
+  * Intel 300/C240 Series Chipset Family CNVi Wi-Fi (Onboard - Ethernet): driver in use: iwlwifi
+  * Intel 300/C240 Series Chipset Family Keyboard and Text (KT) Redirection (Onboard - Other): driver in use: serial
+  * Intel 300/C240 Series Chipset Family SATA (AHCI) (Onboard - SATA): driver in use: ahci
+  * Intel Ethernet Connection (7) I219-LM (Onboard - Ethernet): driver in use: e1000e
+  * 465.8GB "KINGSTON SNV3S500G" SSD as /dev/nvme0: Speed 8GT/s (downgraded), Width x4, 0% worn out, drive temp: 32Â°C, ASPM L1 Enabled; RCB 64 bytes, LnkDisable- CommClk+ PCI-PM_L1.2- PCI-PM_L1.1- ASPM_L1.2- ASPM_L1.1- L1_PM_Substates-  PCI-PM_L1.2- PCI-PM_L1.1- ASPM_L1.2- ASPM_L1.1-  
+  * 238.5GB "SSD 256GB" SSD as /dev/sda: SATA 3.2, 6.0 Gb/s (current: 6.0 Gb/s), 0% worn out, drive temp: 40Â°C
+  * Gigadevice GD25Q256 32MB SPI NOR flash, drivers in use: spi-nor/intel-spi
+
+### Swap configuration:
+
+  * /swap.img on /dev/nvme0n1p2: 4.0G (0K used)
+
+### Software versions:
+
+  * Ubuntu 26.04.1 LTS (resolute)
+  * Compiler: /usr/bin/gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 / x86_64-linux-gnu
+  * OpenSSL 3.5.5, built on 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)    
+
+### Kernel info:
+
+  * `/proc/cmdline: BOOT_IMAGE=/boot/vmlinuz-7.0.0-44-generic root=UUID=70814f1e-575b-4530-b9a5-e83f78c51dc7 ro quiet splash drm_kms_helper.poll=0 crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M`
+  * Vulnerability Gather data sampling:      Vulnerable
+  * Vulnerability Itlb multihit:             KVM: Mitigation: Split huge pages
+  * Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable
+  * Vulnerability Mds:                       Mitigation; Clear CPU buffers; SMT vulnerable
+  * Vulnerability Meltdown:                  Mitigation; PTI
+  * Vulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT vulnerable
+  * Vulnerability Retbleed:                  Mitigation; IBRS
+  * Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+  * Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  * Vulnerability Srbds:                     Mitigation; Microcode
+  * Vulnerability Tsx async abort:           Mitigation; TSX disabled
+  * Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+  * Kernel 7.0.0-44-generic / CONFIG_HZ=1000
+
+```
+
+
+</details>
 
 <details>
 <summary>Dual-Channel memory results</summary>
@@ -161,10 +276,11 @@ After at 67.0Â°C:
   * Vulnerability Tsx async abort:           Mitigation; TSX disabled
   * Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
   * Kernel 7.0.0-42-generic / CONFIG_HZ=1000
-
+	
 ```
 
 </details>
+
 <details>
 <summary>Single channel Memory Results</summary>
 
@@ -271,6 +387,25 @@ After at 65.0°C:
 
 ## Geekbench 7 
 
+### With i7-8700T
+
+#### CPU
+
+Using Geekbench version `7.1.0`
+
+| Single Core | Multi-Core |
+| :---------: | :--------: |
+| 1440 | 5515 |
+
+[Geekbench CPU result link](https://browser.geekbench.com/v7/cpu/998658)
+
+#### GPU
+
+| Backend API |                    Compute Score                    |
+| :---------: | :-------------------------------------------------: |
+|   OpenCL    | [4663](https://browser.geekbench.com/v7/gpu/456719) |
+|   Vulkan    | [4617](https://browser.geekbench.com/v7/cpu/998658) |
+
 ### Dual Channel Memory (32 GB)
 
 #### CPU
@@ -282,8 +417,6 @@ Using Geekbench version `7.1.0`
 |    1246     |    5174    |
 
 [Geekbench CPU result link](https://browser.geekbench.com/v7/cpu/805498)
-
-#### GPU
 
 #### GPU
 

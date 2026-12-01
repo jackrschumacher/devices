@@ -11,6 +11,12 @@ wget https://raw.githubusercontent.com/ThomasKaiser/sbc-bench/master/sbc-bench.s
 sudo /bin/bash ./sbc-bench.sh -r | tee benchmark_results.txt
 ```
 
+### lstopo
+```shell
+lstopo [filename].png
+```
+
+
 ### Geekbench 
 On Linux:
 ```shell
